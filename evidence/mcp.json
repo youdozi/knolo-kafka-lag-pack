@@ -1,0 +1,117 @@
+{
+  "serverInfo": {
+    "name": "knolo",
+    "version": "0.2.5"
+  },
+  "protocolVersion": "2025-11-25",
+  "status": {
+    "mounts": [
+      {
+        "imageId": "skills",
+        "stateRoot": "sha256-2cdd9d560ac2bb2a489f02b60ea97e4e40ec37c0fd1ae8538749c57f5ff125d0",
+        "source": "local",
+        "status": "ready"
+      }
+    ]
+  },
+  "verification": {
+    "results": [
+      {
+        "imageId": "skills",
+        "byteSha256": "ff48188690d11bf49984f2c1a32d779b71c3368f973978adb3fc433eeadc707b",
+        "stateRoot": "sha256-2cdd9d560ac2bb2a489f02b60ea97e4e40ec37c0fd1ae8538749c57f5ff125d0",
+        "commitDigest": "sha256-0f7da4b20dfd2eb65a92156f05e1f0139b96f06b25e93faaa2144ece94403ba9",
+        "valid": true
+      }
+    ]
+  },
+  "searches": {
+    "producer-surge": {
+      "query": "\"spare processing capacity\"",
+      "version": 1,
+      "hits": [
+        {
+          "imageId": "skills",
+          "objectId": "sha256-eaa9dcc3f3e2fc6864197d37adf945ff6db04d679b5d26d7c9d4cdbd98f1b313",
+          "kind": "chunk",
+          "excerpt": "source: skills/producer-surge/SKILL.md\nlocator: lines 5-10\n\n# Kafka producer surge\n\nIn the surge fixture, every partition advances its log end by 120 offsets per baseline minute and 180 in each of the two incident minutes. Committed offsets advance by 120 per partition per minute throughout. Lag therefore grows by 60 offsets per minute on each partition. Group lag goes from 90 at the incident boundary to 450 after two minutes.\n\nThe offset trend supports a broad increase in writes relative to commit progress. Check producer or broker records-in per second, by topic and partition, across the same minutes. Correlate any batch or deployment change with its start time and check consumer processing and commit cadence independently. Offsets include possible gaps and do not measure payload bytes or application completions. Continued commit progress does not establish spare processing capacity.",
+          "start": 0,
+          "end": 898,
+          "stateRoot": "sha256-2cdd9d560ac2bb2a489f02b60ea97e4e40ec37c0fd1ae8538749c57f5ff125d0",
+          "planRoot": "sha256-7ab87a5d19fa7430f073fbb8295558e3737ca88996e6bb0c2b706d761f81e62a",
+          "resultRoot": "sha256-00720a471026caefd037fae3cb6801b8e5a84232cddd84dae05244c502095eda",
+          "receiptId": "qr_df7d9b13abfa44eba2c1595e",
+          "match": "all"
+        }
+      ],
+      "receipts": [
+        {
+          "imageId": "skills",
+          "receiptId": "qr_df7d9b13abfa44eba2c1595e",
+          "stateRoot": "sha256-2cdd9d560ac2bb2a489f02b60ea97e4e40ec37c0fd1ae8538749c57f5ff125d0",
+          "planRoot": "sha256-7ab87a5d19fa7430f073fbb8295558e3737ca88996e6bb0c2b706d761f81e62a",
+          "resultRoot": "sha256-00720a471026caefd037fae3cb6801b8e5a84232cddd84dae05244c502095eda",
+          "match": "all"
+        }
+      ]
+    },
+    "commit-slowdown": {
+      "query": "\"delayed asynchronous commits\"",
+      "version": 1,
+      "hits": [
+        {
+          "imageId": "skills",
+          "objectId": "sha256-52c6606036c273fbd96d5bdcc76b37a01d24a7a1c64f0ed13aa1d1f38ba4ba8d",
+          "kind": "chunk",
+          "excerpt": "source: skills/commit-slowdown/SKILL.md\nlocator: lines 5-10\n\n# Kafka commit slowdown\n\nIn the slowdown fixture, all three log ends advance by 120 offsets per minute throughout. Committed offsets advance by 120 in the baseline minute and 60 per partition in each incident minute. Each partition adds 60 lag offsets per minute. Group lag reaches 450 from 90 after two minutes.\n\nSteady ingress with falling commit progress points to the consumer side. Compare processed-record counters, handler latency, downstream errors and retries with commit timing and failures. Check group assignment changes, pause time and rebalances. If processing is steady while commits become less frequent, check batching or delayed asynchronous commits before calling it a processing stall. If processed throughput also fell, inspect which handler stage lost time.",
+          "start": 0,
+          "end": 840,
+          "stateRoot": "sha256-2cdd9d560ac2bb2a489f02b60ea97e4e40ec37c0fd1ae8538749c57f5ff125d0",
+          "planRoot": "sha256-2e9a71d1985c2ee5d1ff682569ded81d40317993dd3801a7302d76f14dcb557d",
+          "resultRoot": "sha256-f16f091d8d4010f67ce2e5b531f1a60a4dc5aef454659ed2f72643df1e8ee13a",
+          "receiptId": "qr_699023f1f11240d2992300f5",
+          "match": "all"
+        }
+      ],
+      "receipts": [
+        {
+          "imageId": "skills",
+          "receiptId": "qr_699023f1f11240d2992300f5",
+          "stateRoot": "sha256-2cdd9d560ac2bb2a489f02b60ea97e4e40ec37c0fd1ae8538749c57f5ff125d0",
+          "planRoot": "sha256-2e9a71d1985c2ee5d1ff682569ded81d40317993dd3801a7302d76f14dcb557d",
+          "resultRoot": "sha256-f16f091d8d4010f67ce2e5b531f1a60a4dc5aef454659ed2f72643df1e8ee13a",
+          "match": "all"
+        }
+      ]
+    },
+    "partition-skew": {
+      "query": "\"explicit routing\"",
+      "version": 1,
+      "hits": [
+        {
+          "imageId": "skills",
+          "objectId": "sha256-958dfe86170d533c354ed0195b43c275cb73a104b07d85cd76caa99a4170549b",
+          "kind": "chunk",
+          "excerpt": "source: skills/partition-skew/SKILL.md\nlocator: lines 5-12\n\n# Kafka partition skew\n\nIn the skew fixture, log ends advance by 120 offsets per partition in the baseline minute. In each incident minute partition 1 advances by 300, while partitions 0 and 2 still advance by 120. All committed offsets continue advancing by 120. Partition 1 accounts for all 360 offsets of group lag growth. Group lag again ends at 450.\n\nGrowing lag on one partition warrants comparing both rates on that partition with its peers. Here the log-end increase points first to uneven ingress. Check the distribution of produced records per partition and sample key frequencies in a privacy-safe way. Inspect partitioner changes and explicit routing before attributing the skew to a hot key. If log-end progress had stayed even and only that partition's commits had slowed, check assignment, fetch behavior and handler latency for that partition first. Extra consumers cannot split one partition within this group.\n\nFor all three fixtures, lag means log-end offset minus group committed offset (the next offset to consume), sampled together every 60 seconds on the same partitions. In production align timestamps and compare several windows. Missing commits, offset resets, truncation and changing assignments need investigation before interpreting rates. Offset distance differs from record count and end-to-end latency.",
+          "start": 0,
+          "end": 1394,
+          "stateRoot": "sha256-2cdd9d560ac2bb2a489f02b60ea97e4e40ec37c0fd1ae8538749c57f5ff125d0",
+          "planRoot": "sha256-357ea26549d98d675498e39181dae2092c54c9fe9d682e838ac9fd6140f054bb",
+          "resultRoot": "sha256-d347eb5f252068e2171f69dac2260504fff5d4bcf55587a6fa9307a2b0e726c4",
+          "receiptId": "qr_c6ed15f69dc743e4b0df9058",
+          "match": "all"
+        }
+      ],
+      "receipts": [
+        {
+          "imageId": "skills",
+          "receiptId": "qr_c6ed15f69dc743e4b0df9058",
+          "stateRoot": "sha256-2cdd9d560ac2bb2a489f02b60ea97e4e40ec37c0fd1ae8538749c57f5ff125d0",
+          "planRoot": "sha256-357ea26549d98d675498e39181dae2092c54c9fe9d682e838ac9fd6140f054bb",
+          "resultRoot": "sha256-d347eb5f252068e2171f69dac2260504fff5d4bcf55587a6fa9307a2b0e726c4",
+          "match": "all"
+        }
+      ]
+    }
+  }
+}

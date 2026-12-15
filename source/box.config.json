@@ -1,0 +1,25 @@
+{
+  "output": "../.replay/build",
+  "grokHome": "../.replay/unused",
+  "agents": [
+    "box"
+  ],
+  "agentId": "box",
+  "autoRebuild": false,
+  "scopes": {
+    "skills": {
+      "roots": [
+        "skills"
+      ]
+    },
+    "memory": {
+      "roots": []
+    },
+    "transcripts": {
+      "roots": []
+    },
+    "files": {
+      "roots": []
+    }
+  }
+}
